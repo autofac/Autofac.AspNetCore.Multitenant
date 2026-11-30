@@ -11,7 +11,7 @@ using Microsoft.AspNetCore.Routing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Autofac.Integration.AspNetCore.Multitenant.Test.TestDependencies;
+namespace Autofac.Integration.AspNetCore.Multitenant.Specification.Test.TestDependencies;
 
 public class TestServerFixture : IDisposable
 {

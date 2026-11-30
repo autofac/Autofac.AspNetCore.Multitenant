@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Autofac.Integration.AspNetCore.Multitenant.Test;
+namespace Autofac.Integration.AspNetCore.Multitenant.Specification.Test;
 
 public class RequestServicesRegistrationTests
 {

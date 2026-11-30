@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using System.Net;
-using Autofac.Integration.AspNetCore.Multitenant.Test.TestDependencies;
+using Autofac.Integration.AspNetCore.Multitenant.Specification.Test.TestDependencies;
 
-namespace Autofac.Integration.AspNetCore.Multitenant.Test;
+namespace Autofac.Integration.AspNetCore.Multitenant.Specification.Test;
 
 public sealed class HostedMultitenancyTests : IClassFixture<TestServerFixture>
 {

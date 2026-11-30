@@ -4,27 +4,21 @@
 using Autofac.Multitenant;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Specification;
 
-namespace Autofac.Integration.AspNetCore.Multitenant.Test.Specification;
+namespace Autofac.Integration.AspNetCore.Multitenant.Specification.Test;
 
-public class AssumedBehaviorTests
+public class BuilderSpecificationTests : DependencyInjectionSpecificationTests
 {
-    [Fact]
-    public void MultitenantServiceScopeFactoryAdapter_ResolvedOncePerTenant()
-    {
-        var serviceProvider = CreateServiceProvider();
-        var mtc = serviceProvider.GetRequiredService<MultitenantContainer>();
+    public override bool SupportsIServiceProviderIsService => true;
 
-        var firstServiceScopeFactory = mtc.Resolve<MultitenantServiceScopeFactoryAdapter>();
-        var secondServiceScopeFactory = mtc.Resolve<MultitenantServiceScopeFactoryAdapter>();
+    protected override IServiceProvider CreateServiceProvider(IServiceCollection serviceCollection)
+        => CreateServiceProviderFromCollection(serviceCollection);
 
-        Assert.Same(firstServiceScopeFactory, secondServiceScopeFactory);
-    }
-
-    private static IServiceProvider CreateServiceProvider()
+    private static IServiceProvider CreateServiceProviderFromCollection(IServiceCollection services)
     {
         var factory = new AutofacMultitenantServiceProviderFactory(CreateContainer);
-        var builder = factory.CreateBuilder(new ServiceCollection());
+        var builder = factory.CreateBuilder(services);
         return factory.CreateServiceProvider(builder);
     }
 

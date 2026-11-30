@@ -3,7 +3,7 @@
 
 using Autofac.Multitenant;
 
-namespace Autofac.Integration.AspNetCore.Multitenant.Test.TestDependencies;
+namespace Autofac.Integration.AspNetCore.Multitenant.Specification.Test.TestDependencies;
 
 public sealed class TenantAccessorDependency : ITenantAccessor
 {
