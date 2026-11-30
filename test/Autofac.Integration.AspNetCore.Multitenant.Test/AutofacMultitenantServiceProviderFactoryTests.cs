@@ -31,7 +31,7 @@ public class AutofacMultitenantServiceProviderFactoryTests
     }
 
     [Fact]
-    public void CreateServiceProvider_RegistersFactoryAdapterPerTenant()
+    public void CreateServiceProvider_TenantsWithAndWithoutConfiguration()
     {
         var strategy = new ManualTenantIdentificationStrategy();
         MultitenantContainer Accessor(IContainer container)

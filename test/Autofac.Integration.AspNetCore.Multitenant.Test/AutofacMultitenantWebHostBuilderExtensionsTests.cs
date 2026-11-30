@@ -9,7 +9,7 @@ namespace Autofac.Integration.AspNetCore.Multitenant.Test;
 public class AutofacMultitenantWebHostBuilderExtensionsTests
 {
     [Fact]
-    public void UseAutofacMultitenantRequestServices_AddsStartupFilter()
+    public void UseAutofacMultitenantRequestServices_SubstituteWebHostBuilder()
     {
         var webHostBuilder = Substitute.For<IWebHostBuilder>();
 

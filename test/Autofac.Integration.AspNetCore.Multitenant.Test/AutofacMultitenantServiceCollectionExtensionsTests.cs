@@ -9,7 +9,7 @@ namespace Autofac.Integration.AspNetCore.Multitenant.Test;
 public class AutofacMultitenantServiceCollectionExtensionsTests
 {
     [Fact]
-    public void AddAutofacMultitenantRequestServices_AddsStartupFilter()
+    public void AddAutofacMultitenantRequestServices_EmptyServiceCollection()
     {
         var services = new ServiceCollection();
 

@@ -10,7 +10,7 @@ namespace Autofac.Integration.AspNetCore.Multitenant.Specification.Test;
 public class RequestServicesRegistrationTests
 {
     [Fact]
-    public void AddAutofacMultitenantRequestServices_AddsHttpContextAccessor()
+    public void AddAutofacMultitenantRequestServicesMakesHttpContextAccessorAvailable()
     {
         var services = new ServiceCollection();
 
@@ -18,6 +18,21 @@ public class RequestServicesRegistrationTests
 
         var serviceProvider = services.BuildServiceProvider();
         var accessor = serviceProvider.GetRequiredService<IHttpContextAccessor>();
+
+        Assert.NotNull(accessor);
+    }
+
+    [Fact]
+    public void UseAutofacMultitenantRequestServicesMakesHttpContextAccessorAvailable()
+    {
+        var webHostBuilder = Substitute.For<IWebHostBuilder>();
+
+        var services = new ServiceCollection();
+        webHostBuilder.ConfigureServices(Arg.Do<Action<IServiceCollection>>(s => s(services)));
+        webHostBuilder.UseAutofacMultitenantRequestServices();
+
+        var serviceProvider = services.BuildServiceProvider();
+        var accessor = serviceProvider.GetService<IHttpContextAccessor>();
 
         Assert.NotNull(accessor);
     }

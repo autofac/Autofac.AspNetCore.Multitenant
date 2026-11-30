@@ -16,7 +16,7 @@ public sealed class HostedMultitenancyTests : IClassFixture<TestServerFixture>
     }
 
     [Fact]
-    public async Task CallRootEndpoint_HasTheCorrectDependenciesAndResponseIsBase()
+    public async Task RootEndpointResolvesBaseDependencies()
     {
         var client = _testServerFixture.GetApplicationClient();
 
@@ -30,7 +30,7 @@ public sealed class HostedMultitenancyTests : IClassFixture<TestServerFixture>
     [InlineData("")]
     [InlineData("a")]
     [InlineData("b")]
-    public async Task CallScopedEndpoint_TwoCallsFuncResolveCalledTwice_DependencyIdNotEqual(string tenantQuery)
+    public async Task ScopedEndpointResolvesNewDependencyPerRequest(string tenantQuery)
     {
         var client = _testServerFixture.GetApplicationClient();
 
@@ -45,7 +45,7 @@ public sealed class HostedMultitenancyTests : IClassFixture<TestServerFixture>
     [Theory]
     [InlineData("a", "a")]
     [InlineData("b", "b")]
-    public async Task CallTenantEndpoint_HasTheCorrectDependenciesAndResponseIsTenantItself(string tenantQuery, string expectedTenantId)
+    public async Task TenantEndpointResolvesTenantSpecificDependencies(string tenantQuery, string expectedTenantId)
     {
         var client = _testServerFixture.GetApplicationClient();
 
@@ -57,7 +57,7 @@ public sealed class HostedMultitenancyTests : IClassFixture<TestServerFixture>
 
     [Theory]
     [InlineData("tenant-does-not-exist")]
-    public async Task CallTenantEndpoint_WithNonExistentTenantReturns404(string tenantQuery)
+    public async Task TenantEndpointWithNonExistentTenantReturnsNotFound(string tenantQuery)
     {
         var client = _testServerFixture.GetApplicationClient();
 
@@ -71,7 +71,7 @@ public sealed class HostedMultitenancyTests : IClassFixture<TestServerFixture>
     [InlineData("wrong-tenant", "base")]
     [InlineData("a", "a")]
     [InlineData("b", "b")]
-    public async Task CallGenericEndpoint_HasTheCorrectDependenciesAndResponseIsTenantOrBase(string tenantQuery, string expectedTenantId)
+    public async Task GenericEndpointResolvesTenantOrBaseDependencies(string tenantQuery, string expectedTenantId)
     {
         var client = _testServerFixture.GetApplicationClient();
 

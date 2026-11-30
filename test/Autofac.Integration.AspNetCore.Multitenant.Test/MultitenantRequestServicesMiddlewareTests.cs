@@ -13,7 +13,7 @@ namespace Autofac.Integration.AspNetCore.Multitenant.Test;
 public class MultitenantRequestServicesMiddlewareTests
 {
     [Fact]
-    public async Task Invoke_DoesNotOverrideExistingHttpContextOnAccessor()
+    public async Task Invoke_AccessorWithExistingHttpContext()
     {
         var accessor = new SimpleHttpAccessor
         {
@@ -30,7 +30,7 @@ public class MultitenantRequestServicesMiddlewareTests
     }
 
     [Fact]
-    public async Task Invoke_ReplacesRequestServices()
+    public async Task Invoke_ExistingServiceProvidersFeature()
     {
         var accessor = new SimpleHttpAccessor();
         var originalFeature = Substitute.For<IServiceProvidersFeature>();
@@ -56,7 +56,7 @@ public class MultitenantRequestServicesMiddlewareTests
     }
 
     [Fact]
-    public async Task Invoke_SetsHttpContextOnAccessor()
+    public async Task Invoke_AccessorWithoutHttpContext()
     {
         var accessor = new SimpleHttpAccessor();
         var next = new RequestDelegate(ctx => Task.CompletedTask);
