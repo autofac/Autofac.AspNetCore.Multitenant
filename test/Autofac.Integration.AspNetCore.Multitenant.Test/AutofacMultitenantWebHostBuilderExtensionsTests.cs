@@ -9,6 +9,12 @@ namespace Autofac.Integration.AspNetCore.Multitenant.Test;
 public class AutofacMultitenantWebHostBuilderExtensionsTests
 {
     [Fact]
+    public void UseAutofacMultitenantRequestServices_NullBuilder()
+    {
+        Assert.Throws<ArgumentNullException>(() => AutofacMultitenantWebHostBuilderExtensions.UseAutofacMultitenantRequestServices(null!));
+    }
+
+    [Fact]
     public void UseAutofacMultitenantRequestServices_SubstituteWebHostBuilder()
     {
         var webHostBuilder = Substitute.For<IWebHostBuilder>();
@@ -22,11 +28,5 @@ public class AutofacMultitenantWebHostBuilderExtensionsTests
         var filter = serviceProvider.GetService<IStartupFilter>();
 
         Assert.IsType<MultitenantRequestServicesStartupFilter>(filter);
-    }
-
-    [Fact]
-    public void UseAutofacMultitenantRequestServices_NullBuilder()
-    {
-        Assert.Throws<ArgumentNullException>(() => AutofacMultitenantWebHostBuilderExtensions.UseAutofacMultitenantRequestServices(null!));
     }
 }

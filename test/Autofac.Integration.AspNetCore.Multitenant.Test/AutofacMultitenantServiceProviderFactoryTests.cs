@@ -12,14 +12,6 @@ namespace Autofac.Integration.AspNetCore.Multitenant.Test;
 public class AutofacMultitenantServiceProviderFactoryTests
 {
     [Fact]
-    public void Ctor_NullContainerAccessor()
-    {
-        var ex = Assert.Throws<ArgumentNullException>(() => new AutofacMultitenantServiceProviderFactory(null!));
-
-        Assert.Contains(nameof(MultitenantContainer), ex.Message, StringComparison.InvariantCultureIgnoreCase);
-    }
-
-    [Fact]
     public void CreateServiceProvider_ContainerAccessorReturnsNull()
     {
         var factory = new AutofacMultitenantServiceProviderFactory(_ => null!);
@@ -64,5 +56,13 @@ public class AutofacMultitenantServiceProviderFactoryTests
         Assert.NotSame(noTenant1, configured1);
         Assert.NotSame(notConfigured1, configured1);
         Assert.Same(configured1, configured2);
+    }
+
+    [Fact]
+    public void Ctor_NullContainerAccessor()
+    {
+        var ex = Assert.Throws<ArgumentNullException>(() => new AutofacMultitenantServiceProviderFactory(null!));
+
+        Assert.Contains(nameof(MultitenantContainer), ex.Message, StringComparison.InvariantCultureIgnoreCase);
     }
 }

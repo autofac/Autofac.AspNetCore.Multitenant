@@ -15,6 +15,21 @@ public sealed class HostedMultitenancyTests : IClassFixture<TestServerFixture>
         _testServerFixture = testServerFixture;
     }
 
+    [Theory]
+    [InlineData("", "base")]
+    [InlineData("wrong-tenant", "base")]
+    [InlineData("a", "a")]
+    [InlineData("b", "b")]
+    public async Task GenericEndpointResolvesTenantOrBaseDependencies(string tenantQuery, string expectedTenantId)
+    {
+        var client = _testServerFixture.GetApplicationClient();
+
+        var response = await client.GetAsync($"supports-with-and-without-tenant?tenant={tenantQuery}");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(expectedTenantId, await response.Content.ReadAsStringAsync());
+    }
+
     [Fact]
     public async Task RootEndpointResolvesBaseDependencies()
     {
@@ -64,20 +79,5 @@ public sealed class HostedMultitenancyTests : IClassFixture<TestServerFixture>
         var response = await client.GetAsync($"tenant-endpoint?tenant={tenantQuery}");
 
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
-    }
-
-    [Theory]
-    [InlineData("", "base")]
-    [InlineData("wrong-tenant", "base")]
-    [InlineData("a", "a")]
-    [InlineData("b", "b")]
-    public async Task GenericEndpointResolvesTenantOrBaseDependencies(string tenantQuery, string expectedTenantId)
-    {
-        var client = _testServerFixture.GetApplicationClient();
-
-        var response = await client.GetAsync($"supports-with-and-without-tenant?tenant={tenantQuery}");
-
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        Assert.Equal(expectedTenantId, await response.Content.ReadAsStringAsync());
     }
 }

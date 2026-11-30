@@ -30,6 +30,20 @@ public class MultitenantRequestServicesMiddlewareTests
     }
 
     [Fact]
+    public async Task Invoke_AccessorWithoutHttpContext()
+    {
+        var accessor = new SimpleHttpAccessor();
+        var next = new RequestDelegate(ctx => Task.CompletedTask);
+        var context = CreateContext();
+        var mtc = CreateServiceProvider().GetRequiredService<MultitenantContainer>();
+        var mw = new MultitenantRequestServicesMiddleware(next, accessor, mtc);
+
+        await mw.Invoke(context);
+
+        Assert.Same(context, accessor.HttpContext);
+    }
+
+    [Fact]
     public async Task Invoke_ExistingServiceProvidersFeature()
     {
         var accessor = new SimpleHttpAccessor();
@@ -53,20 +67,6 @@ public class MultitenantRequestServicesMiddlewareTests
         // after the middleware finished.
         var revertedFeature = context.Features.Get<IServiceProvidersFeature>();
         Assert.Same(originalFeature, revertedFeature);
-    }
-
-    [Fact]
-    public async Task Invoke_AccessorWithoutHttpContext()
-    {
-        var accessor = new SimpleHttpAccessor();
-        var next = new RequestDelegate(ctx => Task.CompletedTask);
-        var context = CreateContext();
-        var mtc = CreateServiceProvider().GetRequiredService<MultitenantContainer>();
-        var mw = new MultitenantRequestServicesMiddleware(next, accessor, mtc);
-
-        await mw.Invoke(context);
-
-        Assert.Same(context, accessor.HttpContext);
     }
 
     private static IServiceProvider CreateServiceProvider()
